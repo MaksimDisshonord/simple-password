@@ -27,8 +27,13 @@ elif user == "2":
     print(data)
     # Вывод всего содержимого словаря
 elif user == "3":
-    print("Функиця удаления пока не готова")
-    #Доделать
+    service_user = input("Введите название записи: ")
+    if service_user in data:
+        del data[service_user]
+        print("Запись Удалена")
+    else:
+        print("Запись не найдена")
+
 elif user == "4":
     exit()
     # Выход
