@@ -7,6 +7,24 @@ with open("data.json", "r") as file:
     data = json.load(file)
 
 
+def add_service():
+    user_service = input("Введите название сервиса: ")
+    user_password = (input("Введите пароль для сервиса: "))
+    data[user_service] = user_password
+    # Добавления сервиса и пароля
+
+def show_service():
+    print(data)
+    # Вывод всего содержимого словаря
+
+def delete_service():
+    service_user = input("Введите название записи: ")
+    if service_user in data:
+        del data[service_user]
+        print("Запись Удалена")
+    else:
+        print("Запись не найдена")
+
 while True:
     # Получаем данные
     user=input("""
@@ -19,29 +37,16 @@ while True:
                
                """)
 
-    if user == "1":
-        user_service = input("Введите название сервиса: ")
-        user_password = (input("Введите пароль для сервиса: "))
-        # Добавляем новую запись в словарь
-        # ключ = название сервиса, значение = пароль
-        data[user_service] = user_password
-    elif user == "2":
-        print(data)
-        # Вывод всего содержимого словаря
-    elif user == "3":
-        service_user = input("Введите название записи: ")
-        if service_user in data:
-            del data[service_user]
-            print("Запись Удалена")
-        else:
-            print("Запись не найдена")
 
+    if user == "1":
+        add_service()
+    elif user == "2":
+        show_service()
+    elif user == "3":
+        delete_service()
     elif user == "4":
         break
         # Выход
-
-
-
 
 
 # Открываем файл для записи ("w" = write)
@@ -49,5 +54,3 @@ while True:
 with open("data.json", "w") as file:
 # Сохраняем Python-словарь в JSON-файл
     json.dump(data, file, indent=4)
-
-
